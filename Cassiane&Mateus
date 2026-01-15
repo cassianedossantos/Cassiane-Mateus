@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cassiane & Mateus | Nosso Casamento</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="hero">
+  <div class="overlay">
+    <h1>Cassiane & Mateus</h1>
+    <p>17 de outubro de 2026</p>
+    <div id="contador"></div>
+  </div>
+</header>
+
+<section class="section">
+  <h2>O Casamento</h2>
+  <p><strong>Data:</strong> 17/10/2026</p>
+  <p><strong>Horário:</strong> A definir</p>
+  <p><strong>Local:</strong> A definir</p>
+</section>
+
+<section class="section bg">
+  <h2>Nossa História</h2>
+  <p>
+    <!-- EDITE A HISTÓRIA AQUI -->
+    Tudo começou quando nossos caminhos se cruzaram e, desde então, decidimos caminhar juntos,
+    construindo uma história baseada em amor, parceria e fé.
+  </p>
+</section>
+
+<section class="section">
+  <h2>Padrinhos</h2>
+  <ul class="lista">
+    <li>Nome do padrinho & Nome da madrinha</li>
+    <li>Nome do padrinho & Nome da madrinha</li>
+  </ul>
+</section>
+
+<section class="section bg">
+  <h2>Cortejo</h2>
+  <ul class="lista">
+    <li>Pais dos noivos</li>
+    <li>Daminhas e pajens</li>
+    <li>Noivo</li>
+    <li>Noiva</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Fornecedores</h2>
+  <ul class="lista">
+    <li>Buffet: A definir</li>
+    <li>Fotografia: A definir</li>
+    <li>Decoração: A definir</li>
+  </ul>
+</section>
+
+<section class="section bg">
+  <h2>Lista de Presentes</h2>
+  <p>Se desejar nos presentear, ficaremos muito felizes 💚</p>
+  <p><strong>Pix:</strong> <br>
+    <!-- EDITE SEU PIX AQUI -->
+    chavepix@exemplo.com
+  </p>
+</section>
+
+<section class="section">
+  <h2>Deixe um Recado</h2>
+  <form>
+    <input type="text" placeholder="Seu nome" />
+    <textarea placeholder="Sua mensagem"></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+</section>
+
+<section class="section bg">
+  <h2>Confirmação de Presença</h2>
+  <form>
+    <input type="text" placeholder="Nome completo" />
+    <select>
+      <option>Confirmo presença</option>
+      <option>Não poderei comparecer</option>
+    </select>
+    <button type="submit">Confirmar</button>
+  </form>
+</section>
+
+<footer>
+  <p>Cassiane & Mateus • 2026</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+:root {
+  --verde: #0f5132;
+  --branco: #ffffff;
+  --cinza: #f5f5f5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--verde);
+  background: var(--branco);
+}
+
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(15,81,50,0.6), rgba(15,81,50,0.6)),
+              url("https://images.unsplash.com/photo-1523438885200-e635ba2c371e");
+  background-size: cover;
+  background-position: center;
+}
+
+.overlay {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.overlay h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+}
+
+.section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 20px;
+}
+
+.bg {
+  background: var(--cinza);
+}
+
+.lista {
+  list-style: none;
+}
+
+.lista li {
+  margin: 10px 0;
+}
+
+form {
+  max-width: 400px;
+  margin: auto;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+button {
+  background: var(--verde);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+}
+
+footer {
+  background: var(--verde);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}// CONTADOR REGRESSIVO
+const dataCasamento = new Date("2026-10-17T00:00:00").getTime();
+const contador = document.getElementById("contador");
+
+setInterval(() => {
+  const agora = new Date().getTime();
+  const distancia = dataCasamento - agora;
+
+  const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+
+  contador.innerHTML = dias + " dias para o grande dia 💍";
+}, 1000);
